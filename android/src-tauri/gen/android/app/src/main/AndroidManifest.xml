@@ -18,6 +18,11 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
 
     <!-- No backup: your AI keys and the PC's pairing key stay on this phone. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <queries><intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent></queries>
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -51,5 +56,14 @@
             android:name="android.support.FILE_PROVIDER_PATHS"
             android:resource="@xml/file_paths" />
         </provider>
+        <service android:name=".UltronService" android:exported="false" android:foregroundServiceType="specialUse" />
+        <activity android:name=".AssistActivity" android:exported="true" android:label="Ultron Assist"
+            android:icon="@mipmap/ic_launcher" android:taskAffinity="" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

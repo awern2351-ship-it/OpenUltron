@@ -99,7 +99,7 @@ class VoicePlugin(private val activity: Activity) : Plugin(activity) {
                 return@runOnUiThread
             }
             recognizer?.destroy()
-            val r = SpeechRecognizer.createSpeechRecognizer(activity)
+            val r = ultronRecognizer(activity)
             recognizer = r
             var answered = false
             fun heard(text: String) {
