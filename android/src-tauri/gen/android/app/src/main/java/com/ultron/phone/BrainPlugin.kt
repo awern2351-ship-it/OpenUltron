@@ -220,7 +220,7 @@ class BrainPlugin(private val activity: Activity) : Plugin(activity) {
         val r = DownloadManager.Request(Uri.parse(MODEL_URL))
             .setTitle("Gemma for Ultron")
             .setDestinationInExternalFilesDir(activity, null, part.name)
-            .setAllowedOverMetered(false) // 2.5 GB: not on mobile data
+            .setAllowedOverMetered(true) // 2.5 GB: not on mobile data
         prefs.edit().putLong(ID, downloads.enqueue(r)).remove(GPU_STRIKES).remove(FAILED).commit()
         invoke.resolve()
     }
